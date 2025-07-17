@@ -1,41 +1,20 @@
 const Header = () => {
     return (
-        <nav className="navbar navbar-expand-lg bg-dark bg-body-tertiary" data-bs-theme="dark">
-            <div className="container-fluid">
-                <a className="navbar-brand" href="#">
-                    Navbar
+        <nav className="bg-neutral-900 text-neutral-200">
+            <div className="flex items-center px-8 py-5">
+                <a className="text-2xl" href="#">
+                    ფეხსაცმლები
                 </a>
-                <button
-                    className="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#navbarNav"
-                    aria-controls="navbarNav"
-                    aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <span className="navbar-toggler-icon"></span>
-                </button>
-                <div className="collapse navbar-collapse" id="navbarNav">
-                    <ul className="navbar-nav ms-auto">
-                        <li className="nav-item">
-                            <a className="nav-link active" aria-current="page" href="#">
-                                Home
-                            </a>
+                <div className="flex ml-auto" id="navbarNav">
+                    <ul className="flex gap-x-5">
+                        <li>
+                            <a href="#">Home</a>
                         </li>
-                        <li className="nav-item">
-                            <a className="nav-link" href="#">
-                                Features
-                            </a>
+                        <li>
+                            <a href="#">Features</a>
                         </li>
-                        <li className="nav-item">
-                            <a className="nav-link" href="#">
-                                Pricing
-                            </a>
-                        </li>
-                        <li className="nav-item">
-                            <a className="nav-link disabled" aria-disabled="true">
-                                Disabled
-                            </a>
+                        <li>
+                            <a href="#">Pricing</a>
                         </li>
                     </ul>
                 </div>

@@ -1,5 +1,3 @@
-import "bootstrap/dist/css/bootstrap.css";
-import "bootstrap/dist/js/bootstrap.js";
 import "./App.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -90,10 +88,8 @@ import Basket from "./components/Basket";
 function App() {
     const [basket, setBasket] = useState([]);
 
-    console.log(basket, "FROM APP.JS");
-
     return (
-        <div className="container">
+        <div>
             {basket.length > 0 && <Basket basket={basket} />}
             <Header />
             <Body setBasket={setBasket} />

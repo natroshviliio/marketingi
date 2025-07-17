@@ -10,26 +10,24 @@ const ShoesCard = ({ shoe = _shoe, setBasket = () => {} }) => {
 
     function addToBasket(shoe = _shoe) {
         function basketCallback(basket) {
-            // console.log(basket, "FROM ShoesCard.JSX");
-            // console.log([...basket, shoe], "FROM ShoesCard.JSX 2");
-
             return [...basket, shoe];
         }
 
         setBasket(basketCallback);
     }
-
     return (
-        <div className="card mx-auto" style={{ width: "18rem" }}>
-            <img src={shoe.photo_url} className="card-img-top" alt="no surati" />
-            <div className="card-body">
-                <h5 className="card-title">{shoe.title}</h5>
-                <p className="card-text">{shoe.description}</p>
-                <div className="d-flex gap-3 align-items-center col-12">
-                    <button className="btn btn-warning col" onClick={() => addToBasket(shoe)}>
+        <div className="mx-auto bg-neutral-100 shadow-lg p-3">
+            <div className="h-[250px] overflow-hidden flex items-center rounded-lg">
+                <img src={shoe.photo_url} className="card-img-top" alt="no surati" />
+            </div>
+            <div className="p-2">
+                <h5 className="font-bold text-lg py-2">{shoe.title}</h5>
+                <p className="mt-3 h-32 overflow-y-auto">{shoe.description}</p>
+                <div className="flex items-center gap-x-3 py-3">
+                    <button className="bg-amber-500 w-full py-2 px-3 rounded-md cursor-pointer text-lg" onClick={() => addToBasket(shoe)}>
                         Basket +
                     </button>
-                    <button className="btn btn-success col">buy ${shoe.price}</button>
+                    <button className="bg-emerald-500 w-full py-2 px-3 rounded-md cursor-pointer text-lg">buy ${shoe.price}</button>
                 </div>
             </div>
         </div>
