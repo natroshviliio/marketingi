@@ -92,7 +92,7 @@ function App() {
         <div>
             {basket.length > 0 && <Basket basket={basket} />}
             <Header />
-            <Body setBasket={setBasket} />
+            <Body setBasket={setBasket} basket={basket} />
             <Footer />
         </div>
     );

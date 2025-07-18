@@ -1,11 +1,11 @@
 import Carousel from "./Carousel";
 import ShoesSection from "./ShoesSection";
 
-const Body = ({ setBasket = () => {} }) => {
+const Body = ({ setBasket = () => {}, basket = [] }) => {
     return (
         <div>
             <Carousel />
-            <ShoesSection setBasket={setBasket} />
+            <ShoesSection setBasket={setBasket} basket={basket} />
         </div>
     );
 };

@@ -27,6 +27,7 @@ const ExpandedBasket = ({ basket = [], setExpanded = () => {} }) => {
                 <b>Basket</b>
                 <b>${basket.map((shoe) => shoe.price).reduce((a, b) => a + b, 0)}</b>
             </div>
+            <b>{basket.length} ცალი</b>
             <div className="p-3">
                 {basket.map((shoe, i) => {
                     return (
@@ -37,6 +38,7 @@ const ExpandedBasket = ({ basket = [], setExpanded = () => {} }) => {
                                 </div>
                                 <div className="text-white">
                                     <b>Price:</b> <span className="text-emerald-500">${shoe.price}</span>
+                                    <b></b> <span className="text-emerald-500">${shoe.price}</span>
                                 </div>
                             </div>
                             <div className="flex flex-col gap-y-3">
