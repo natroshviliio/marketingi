@@ -52,6 +52,11 @@ const ShoesCard = ({ shoe = _shoe, setBasket = () => {}, basket = [] }) => {
         else setHasBasket(false);
     }, [basket]);
 
+    // useEffect(() => {
+    //     const div_1 = document.getElementById("div-1");
+    //     div_1.innerHTML = "ioane natroshvili";
+    // }, []);
+
     return (
         <div className="mx-auto bg-neutral-100 shadow-lg p-3 w-full">
             <div className="h-[250px] overflow-hidden flex items-center rounded-lg w-full">
