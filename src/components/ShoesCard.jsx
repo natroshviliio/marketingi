@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 const _shoe = {
     id: 0,
@@ -63,7 +64,9 @@ const ShoesCard = ({ shoe = _shoe, setBasket = () => {}, basket = [] }) => {
                 <img src={shoe.photo_url} className="w-full" alt="no surati" />
             </div>
             <div className="p-2">
-                <h5 className="font-bold text-lg py-2">{shoe.title}</h5>
+                <Link to={`/products/${shoe.id}`} className="font-bold text-lg py-2">
+                    {shoe.title}
+                </Link>
                 <p className="mt-3 h-32 overflow-y-auto">{shoe.description}</p>
                 <div className="flex items-center gap-x-3 py-3">
                     <button

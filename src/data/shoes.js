@@ -6,7 +6,7 @@ export const shoes = [
         description:
             "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Tenetur, vitae consequuntur. Nostrum saepe magni id, sint officiis sed dolore odio magnam laborum fugit repellendus architecto, eligendi deserunt. Ea, reprehenderit provident.",
         photo_url: "https://calcetto.in/cdn/shop/files/PIX_5297copy.jpg?v=1744199891&width=1500",
-        quantity: 0,
+        quantity: 143,
     },
     {
         id: 2,

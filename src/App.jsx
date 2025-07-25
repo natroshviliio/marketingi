@@ -1,9 +1,14 @@
 import "./App.css";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
 import Body from "./components/Body";
 import { useState } from "react";
-import Basket from "./components/Basket";
+import { Routes, Route } from "react-router-dom";
+import Pricing from "./pages/Pricing";
+import About from "./pages/About";
+import ErrorPage from "./pages/ErrorPage";
+import Home from "./pages/Home";
+import Features from "./pages/Features";
+import Products from "./pages/Products";
+import Product from "./pages/Product";
 
 // function App() {
 //     const [x, setX] = useState(100);
@@ -89,12 +94,14 @@ function App() {
     const [basket, setBasket] = useState([]);
 
     return (
-        <div>
-            {basket.length > 0 && <Basket basket={basket} />}
-            <Header />
-            <Body setBasket={setBasket} basket={basket} />
-            <Footer />
-        </div>
+        <Routes>
+            <Route element={<Home basket={basket} />}>
+                <Route index path="/" element={<Body setBasket={setBasket} basket={basket} />} />
+                <Route path="/products/" element={<Products setBasket={setBasket} basket={basket} />} />
+                <Route path="/products/:productId" element={<Product setBasket={setBasket} basket={basket} />} />
+            </Route>
+            <Route path="*" element={<ErrorPage />} />
+        </Routes>
     );
 }
 

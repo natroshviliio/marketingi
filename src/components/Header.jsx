@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const Header = () => {
     return (
         <nav className="bg-neutral-900 text-neutral-200">
@@ -8,13 +10,16 @@ const Header = () => {
                 <div className="flex ml-auto" id="navbarNav">
                     <ul className="flex gap-x-5">
                         <li>
-                            <a href="#">Home</a>
+                            <Link to="/">Home</Link>
                         </li>
                         <li>
-                            <a href="#">Features</a>
+                            <Link to="/products/">Products</Link>
                         </li>
                         <li>
-                            <a href="#">Pricing</a>
+                            <Link to="/features">Features</Link>
+                        </li>
+                        <li>
+                            <Link to="/about">About</Link>
                         </li>
                     </ul>
                 </div>
