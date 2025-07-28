@@ -16,6 +16,9 @@ const Header = () => {
                             <Link to="/products/">Products</Link>
                         </li>
                         <li>
+                            <Link to="/media">media</Link>
+                        </li>
+                        <li>
                             <Link to="/features">Features</Link>
                         </li>
                         <li>

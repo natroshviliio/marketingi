@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom";
 import { shoes } from "../data/shoes";
 import { useEffect, useState } from "react";
 
-const Product = ({ setBasket = () => {}, basket = [] }) => {
+const Product = ({ setBasket = () => {} }) => {
     const { productId } = useParams();
     const [product, setProduct] = useState({
         id: 0,

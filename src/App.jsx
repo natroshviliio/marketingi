@@ -9,6 +9,7 @@ import Home from "./pages/Home";
 import Features from "./pages/Features";
 import Products from "./pages/Products";
 import Product from "./pages/Product";
+import Media from "./pages/Media";
 
 // function App() {
 //     const [x, setX] = useState(100);
@@ -98,7 +99,8 @@ function App() {
             <Route element={<Home basket={basket} />}>
                 <Route index path="/" element={<Body setBasket={setBasket} basket={basket} />} />
                 <Route path="/products/" element={<Products setBasket={setBasket} basket={basket} />} />
-                <Route path="/products/:productId" element={<Product setBasket={setBasket} basket={basket} />} />
+                <Route path="/products/:productId" element={<Product setBasket={setBasket} />} />
+                <Route path="/media" element={<Media />} />
             </Route>
             <Route path="*" element={<ErrorPage />} />
         </Routes>
