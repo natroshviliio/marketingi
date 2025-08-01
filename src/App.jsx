@@ -1,6 +1,6 @@
 import "./App.css";
 import Body from "./components/Body";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import Pricing from "./pages/Pricing";
 import About from "./pages/About";
@@ -10,6 +10,11 @@ import Features from "./pages/Features";
 import Products from "./pages/Products";
 import Product from "./pages/Product";
 import Media from "./pages/Media";
+
+import { useJwt, decodeToken } from "react-jwt";
+import axios from "axios";
+const myToken =
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiaW9hbmUiLCJsYXN0bmFtZSI6Im5hdHJvc2h2aWxpIiwiaWF0IjoxNzU0MDY2NDI1fQ.ceY-esOZrhf9a-in9JkETwUNYNXdz3sr4a2SvZ2mMKE";
 
 // function App() {
 //     const [x, setX] = useState(100);
@@ -93,6 +98,20 @@ import Media from "./pages/Media";
 
 function App() {
     const [basket, setBasket] = useState([]);
+
+    const token = useJwt(myToken);
+    const dtoken = decodeToken(myToken);
+
+    // axios.get("http://example.com", {
+    //     headers: {
+    //         Authorization:
+    //             "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiaW9hbmUiLCJsYXN0bmFtZSI6Im5hdHJvc2h2aWxpIiwiaWF0IjoxNzU0MDY2NDI1fQ.ceY-esOZrhf9a-in9JkETwUNYNXdz3sr4a2SvZ2mMKE",
+    //     },
+    // });
+
+    useEffect(() => {
+        console.log(token, dtoken);
+    }, []);
 
     return (
         <Routes>
