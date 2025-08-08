@@ -1,6 +1,6 @@
 import "./App.css";
 import Body from "./components/Body";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import Pricing from "./pages/Pricing";
 import About from "./pages/About";
@@ -10,11 +10,13 @@ import Features from "./pages/Features";
 import Products from "./pages/Products";
 import Product from "./pages/Product";
 import Media from "./pages/Media";
+// import { MyContext } from "./MyContext";
 
-import { useJwt, decodeToken } from "react-jwt";
-import axios from "axios";
-const myToken =
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiaW9hbmUiLCJsYXN0bmFtZSI6Im5hdHJvc2h2aWxpIiwiaWF0IjoxNzU0MDY2NDI1fQ.ceY-esOZrhf9a-in9JkETwUNYNXdz3sr4a2SvZ2mMKE";
+// import { useJwt, decodeToken } from "react-jwt";
+
+// import axios from "axios";
+// const myToken =
+//     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiaW9hbmUiLCJsYXN0bmFtZSI6Im5hdHJvc2h2aWxpIiwiaWF0IjoxNzU0MDY2NDI1fQ.ceY-esOZrhf9a-in9JkETwUNYNXdz3sr4a2SvZ2mMKE";
 
 // function App() {
 //     const [x, setX] = useState(100);
@@ -99,8 +101,14 @@ const myToken =
 function App() {
     const [basket, setBasket] = useState([]);
 
-    const token = useJwt(myToken);
-    const dtoken = decodeToken(myToken);
+    // const [someCtxValue, setSomeCtxValue] = useState({
+    //     name: "Nike",
+    //     color: "gray",
+    //     size: 41,
+    // });
+
+    // const token = useJwt(myToken);
+    // const dtoken = decodeToken(myToken);
 
     // axios.get("http://example.com", {
     //     headers: {
@@ -109,11 +117,22 @@ function App() {
     //     },
     // });
 
-    useEffect(() => {
-        console.log(token, dtoken);
-    }, []);
+    // useEffect(() => {
+    //     console.log(token, dtoken);
+    // }, []);
 
     return (
+        // <MyContext.Provider value={[someCtxValue, setSomeCtxValue]}>
+        //     <Routes>
+        //         <Route element={<Home basket={basket} />}>
+        //             <Route index path="/" element={<Body setBasket={setBasket} basket={basket} />} />
+        //             <Route path="/products/" element={<Products setBasket={setBasket} basket={basket} />} />
+        //             <Route path="/products/:productId" element={<Product setBasket={setBasket} />} />
+        //             <Route path="/media" element={<Media />} />
+        //         </Route>
+        //         <Route path="*" element={<ErrorPage />} />
+        //     </Routes>
+        // </MyContext.Provider>
         <Routes>
             <Route element={<Home basket={basket} />}>
                 <Route index path="/" element={<Body setBasket={setBasket} basket={basket} />} />

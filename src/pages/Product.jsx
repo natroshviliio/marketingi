@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import { shoes } from "../data/shoes";
-import { useEffect, useState } from "react";
+import { /*useContext, */ useEffect, useState } from "react";
+import { MyContext } from "../MyContext";
 
 const Product = ({ setBasket = () => {} }) => {
     const { productId } = useParams();
@@ -12,6 +13,8 @@ const Product = ({ setBasket = () => {} }) => {
         photo_url: "",
         quantity: 0,
     });
+
+    // const [someCtxValue, setSomeCtxValue] = useContext(MyContext);
 
     useEffect(() => {
         if (productId) {
@@ -40,6 +43,13 @@ const Product = ({ setBasket = () => {} }) => {
         setBasket(basketCallback);
     }
 
+    // const changeValue = (e) => {
+    //     setSomeCtxValue((ctx) => ({
+    //         ...ctx,
+    //         [e.target.name]: e.target.value,
+    //     }));
+    // };
+
     if (!product) {
         return <div className="w-full h-screen flex justify-center items-center text-2xl font-bold">Product Not Found!!! 🧐</div>;
     }
@@ -60,6 +70,34 @@ const Product = ({ setBasket = () => {} }) => {
                 <button className="w-full py-2 px-3 rounded-md cursor-pointer text-lg bg-amber-500" onClick={addToBasket}>
                     Add to basket
                 </button>
+                {/* <div>
+                    <div>Name: {someCtxValue.name}</div>
+                    <div>Color: {someCtxValue.color}</div>
+                    <div>Size: {someCtxValue.size}</div>
+                </div> */}
+                {/* <div>
+                    <input
+                        type="text"
+                        className="border border-neutral-400 px-2 py-1 text-lg mb-2"
+                        name="name"
+                        placeholder="name"
+                        onChange={changeValue}
+                    />
+                    <input
+                        type="text"
+                        className="border border-neutral-400 px-2 py-1 text-lg mb-2"
+                        name="color"
+                        placeholder="color"
+                        onChange={changeValue}
+                    />
+                    <input
+                        type="text"
+                        className="border border-neutral-400 px-2 py-1 text-lg mb-2"
+                        name="size"
+                        placeholder="size"
+                        onChange={changeValue}
+                    />
+                </div> */}
             </div>
         </div>
     );
