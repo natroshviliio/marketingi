@@ -12,6 +12,10 @@ import Product from "./pages/Product";
 import Media from "./pages/Media";
 // import { MyContext } from "./MyContext";
 
+import { store } from "./store/store";
+import { Provider } from "react-redux";
+import Counter from "./pages/Counter";
+
 // import { useJwt, decodeToken } from "react-jwt";
 
 // import axios from "axios";
@@ -133,15 +137,19 @@ function App() {
         //         <Route path="*" element={<ErrorPage />} />
         //     </Routes>
         // </MyContext.Provider>
-        <Routes>
-            <Route element={<Home basket={basket} />}>
-                <Route index path="/" element={<Body setBasket={setBasket} basket={basket} />} />
-                <Route path="/products/" element={<Products setBasket={setBasket} basket={basket} />} />
-                <Route path="/products/:productId" element={<Product setBasket={setBasket} />} />
-                <Route path="/media" element={<Media />} />
-            </Route>
-            <Route path="*" element={<ErrorPage />} />
-        </Routes>
+        <Provider store={store}>
+            <Routes>
+                <Route element={<Home basket={basket} />}>
+                    <Route index path="/" element={<Body setBasket={setBasket} basket={basket} />} />
+                    <Route path="/products/" element={<Products setBasket={setBasket} basket={basket} />} />
+                    <Route path="/products/:productId" element={<Product setBasket={setBasket} />} />
+                    <Route path="/media" element={<Media />} />
+                </Route>
+                <Route path="/counter" element={<Counter />} />
+
+                <Route path="*" element={<ErrorPage />} />
+            </Routes>
+        </Provider>
     );
 }
 
