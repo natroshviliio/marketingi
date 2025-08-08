@@ -7,8 +7,7 @@ const Basket = ({ basket = [] }) => {
         <ExpandedBasket basket={basket} setExpanded={setExpanded} />
     ) : (
         <button
-            className="btn btn-dark position-absolute d-flex justify-content-center align-items-center roudned-4"
-            style={{ width: 50, height: 60, top: 30, right: 30, zIndex: 999, fontSize: "3rem" }}
+            className="bg-neutral-100 flex items-center justify-center text-black rounded-md text-4xl right-[30px] top-[70px] px-2 py-1 fixed cursor-pointer"
             onClick={() => setExpanded(!expanded)}>
             +
         </button>
@@ -17,33 +16,37 @@ const Basket = ({ basket = [] }) => {
 
 const ExpandedBasket = ({ basket = [], setExpanded = () => {} }) => {
     return (
-        <div
-            className="position-absolute shadow-lg bg-light rounded-3 p-3 col-3 overflow-hidden overflow-y-scroll"
-            style={{ maxHeight: 550, top: 30, right: 30, zIndex: 999 }}>
+        <div className="fixed w-[500px] right-[30px] top-[30px] bg-white z-[999] max-h-[550px] overflow-y-scroll p-3 flex flex-col rounded-lg shadow-md">
             <button
-                className="btn btn-dark fs-5 p-0 col-1 d-flex justify-content-center align-items-center rounded-4 ms-auto"
+                className="bg-neutral-900 text-white px-3 py-1 rounded-md text-lg ml-auto"
                 style={{ cursor: "pointer", userSelect: "none" }}
                 onClick={() => setExpanded((expand) => !expand)}>
                 ―
             </button>
-            <div className="fs-4 p-3 d-flex">
+            <div className="fs-4 px-3 py-3 flex items-center justify-between text-lg border-0 border-b border-neutral-200">
                 <b>Basket</b>
-                <b className="ms-auto">${basket.map((shoe) => shoe.price).reduce((a, b) => a + b, 0)}</b>
+                <b>${basket.map((shoe) => shoe.price).reduce((a, b) => a + b, 0)}</b>
             </div>
+            <b>{basket.length} ცალი</b>
             <div className="p-3">
                 {basket.map((shoe, i) => {
                     return (
-                        <div key={i} className="d-flex gap-3 bg-dark text-white p-2 rounded-3 mt-3">
-                            <img src={shoe.photo_url} alt={shoe.title} className="col-4" />
-                            <div className="d-flex flex-column">
-                                <div>
+                        <div key={i} className="flex gap-3 bg-neutral-900 text-white p-2 rounded-md mt-3">
+                            <div className="flex flex-col justify-center gap-y-3">
+                                <div className="w-[150px] h-[100px] overflow-hidden">
+                                    <img src={shoe.photo_url} alt={shoe.title} className="w-full" />
+                                </div>
+                                <div className="text-white">
+                                    <b>Price:</b> <span className="text-emerald-500">${shoe.price}</span>
+                                    <b></b> <span className="text-emerald-500">${shoe.price}</span>
+                                </div>
+                            </div>
+                            <div className="flex flex-col gap-y-3">
+                                <div className="text-lg">
                                     <b>Title:</b> {shoe.title}
                                 </div>
-                                <div>
+                                <div className="h-[100px] max-h-[100px] overflow-y-auto">
                                     <b>Description:</b> {shoe.description}
-                                </div>
-                                <div>
-                                    <b>Price:</b> {shoe.price}
                                 </div>
                             </div>
                         </div>

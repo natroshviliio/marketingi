@@ -1,41 +1,31 @@
+import { Link } from "react-router-dom";
+
 const Header = () => {
     return (
-        <nav className="navbar navbar-expand-lg bg-dark bg-body-tertiary" data-bs-theme="dark">
-            <div className="container-fluid">
-                <a className="navbar-brand" href="#">
-                    Navbar
+        <nav className="bg-neutral-900 text-neutral-200">
+            <div className="flex items-center px-8 py-5">
+                <a className="text-2xl" href="#">
+                    ფეხსაცმლები
                 </a>
-                <button
-                    className="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#navbarNav"
-                    aria-controls="navbarNav"
-                    aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <span className="navbar-toggler-icon"></span>
-                </button>
-                <div className="collapse navbar-collapse" id="navbarNav">
-                    <ul className="navbar-nav ms-auto">
-                        <li className="nav-item">
-                            <a className="nav-link active" aria-current="page" href="#">
-                                Home
-                            </a>
+                <div className="flex ml-auto" id="navbarNav">
+                    <ul className="flex gap-x-5">
+                        <li>
+                            <Link to="/">Home</Link>
                         </li>
-                        <li className="nav-item">
-                            <a className="nav-link" href="#">
-                                Features
-                            </a>
+                        <li>
+                            <Link to="/counter">Counter</Link>
                         </li>
-                        <li className="nav-item">
-                            <a className="nav-link" href="#">
-                                Pricing
-                            </a>
+                        <li>
+                            <Link to="/products/">Products</Link>
                         </li>
-                        <li className="nav-item">
-                            <a className="nav-link disabled" aria-disabled="true">
-                                Disabled
-                            </a>
+                        <li>
+                            <Link to="/media">media</Link>
+                        </li>
+                        <li>
+                            <Link to="/features">Features</Link>
+                        </li>
+                        <li>
+                            <Link to="/about">About</Link>
                         </li>
                     </ul>
                 </div>
